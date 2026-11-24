@@ -145,11 +145,10 @@ The Catalyst SDK also reads five keys of its own - `X_ZOHO_CATALYST_IS_LOCAL`,
 from the project and data centre you signed in to and sets them for the proxy, and `pnpm dev`
 asks the proxy for them and hands them to every app it starts.
 
-On Slate, set `TZ` and four of those keys - all but `X_ZOHO_CATALYST_IS_LOCAL`, which is never
-set when deployed - in **Console -> Slate -> web -> Environment Variables**. While `pnpm dev`
-runs, read the values with `curl http://localhost:3001/__common/env`, using the
-port it printed. Whether Slate sets the data-centre keys itself is checked on the first
-deploy (below).
+They are local only - never set them in the Console. While `pnpm dev` runs, read the values
+with `curl http://localhost:3001/__common/env`, using the port it printed.
+
+On Slate, set `TZ` in **Console -> Slate -> web -> Environment Variables**.
 
 A function, an AppSail or a second app gets its own `.env.example` from the skill that adds
 it. Never put a value in `app-config.json` or any other Catalyst file - those are committed,
