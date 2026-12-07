@@ -51,8 +51,8 @@ Consumers must be built after these. Turborepo handles that via `dependsOn: ["^b
 
 ## Rules
 
-- **Keep them framework-free.** The Next.js app, the functions and any AppSail import these.
-  No `express`, no `react`, no Next.js imports. The one exception arrives with a second app
+- **Keep them framework-free.** The web app, the server, the functions and any AppSail import
+  these. No `express`, no `react`. The one exception arrives with a second app
   that serves HTTP: its Express plumbing then moves into `packages/http-server`, the one
   package allowed `express` - see `.claude/rules/node-api/express-app.md`.
 - **`packages/catalyst-node` is the only package that may import a Catalyst
@@ -67,9 +67,9 @@ Consumers must be built after these. Turborepo handles that via `dependsOn: ["^b
   call site. `packages/catalyst-node/src/` is meant to be the whole list of what this repo asks of
   Catalyst, so anything used from a route has to be visible there.
 - Node-only APIs (`node:async_hooks`, `fs`) belong in a server-only package -
-  `async-context`, `logger`, `catalyst-node`. In `apps/web` only server code - a page, a
-  Server Action, a file that imports `server-only` - may reach one, never a client
-  component.
+  `async-context`, `logger`, `catalyst-node`, `env` - which `apps/server` and the functions
+  use. `apps/web` runs only in the browser, so it imports only the framework-free ones:
+  `types`, `routing`, `http-client`, `case-conversion`, `input-validation`.
 - An AppSail or function bundle is built with esbuild and strips `@repo/*` from the deployed
   manifest, so package code is **inlined at bundle time**. Anything that needs to resolve at
   runtime - a file read relative to the package, a native module - breaks once deployed.
